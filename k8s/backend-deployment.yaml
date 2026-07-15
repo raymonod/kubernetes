@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: gestor-backend
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: gestor-backend
+
+  template:
+    metadata:
+      labels:
+        app: gestor-backend
+
+    spec:
+      containers:
+      - name: backend
+
+        image: raymondbautista001/gestor-backend:latest
+
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 8080
+
+        env:
+        - name: DATABASE_URL
+          value: "postgresql://postgres.rvftlzsadhwsmuoeogqv:tUnRonXIeR0brszf@aws-1-us-east-2.pooler.supabase.com:5432/postgres?sslmode=require"
+
+        - name: JWT_SECRET
+          value: "MiSuperSecretoJWT"
+
+        - name: SNS_TOPIC_ARN
+          value: "arn:aws:sns:us-east-1:238788379161:user-notifications-topic"

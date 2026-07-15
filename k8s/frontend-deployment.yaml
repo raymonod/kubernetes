@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: gestor-frontend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: gestor-frontend
+
+  template:
+    metadata:
+      labels:
+        app: gestor-frontend
+
+    spec:
+      containers:
+      - name: frontend
+
+        image: raymondbautista001/gestor-frontend:latest
+
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 80
